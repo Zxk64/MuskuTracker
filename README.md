@@ -1,7 +1,5 @@
 # MuskuTracker
 
-*[Version française plus bas](#version-française)*
-
 A small Java app to log my gym sessions.
 
 I started it because I was tired of writing my workouts in my phone notes, and also to practice Java and SQL outside of school. For now it runs in the console.
