@@ -19,6 +19,11 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+        //lancerApp();
+
+    }
+
+    static void lancerApp(){
         try{
             Database db = new Database();
             db.initialiser();
@@ -37,7 +42,6 @@ public class Main {
             throw new RuntimeException(e);
         }
     }
-
 
     static void testerExerciceDAO(){
         try {

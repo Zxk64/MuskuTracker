@@ -86,18 +86,22 @@ public class MenuConsole {
             int choix;
             int reps;
             double charge;
+            int index = 1;
 
 
-            for (Exercice e : es.exercicesDisponibles()){
-                System.out.println(e);
+            List<Exercice> exodisponibles = es.exercicesDisponibles();
+
+            for (Exercice e : exodisponibles){
+                System.out.println(index + " " + e.getNom());
+                index++;
             }
-            choix = lireEntier(scanner, "Veuillez choisir un exercice [id] : ", 0, 1000);
+            choix = lireEntier(scanner, "Veuillez choisir un exercice : ", 1, exodisponibles.size());
 
             reps = lireEntier(scanner, "Ajouter combien de repetitions : ", 1, 100);
 
             charge = lireEntier(scanner, "Ajouter la charge : ", 0, 100);
 
-            es.ajouterSerie(nouvelleSeance.getId(), choix, reps, charge);
+            es.ajouterSerie(nouvelleSeance.getId(), exodisponibles.get(choix -1).getId(), reps, charge);
         } else {
             System.out.println("Aucune seance en cours");
         }
@@ -150,7 +154,8 @@ public class MenuConsole {
                     nouvelleSeance = null;
                 }
             } else {
-                choix = lireEntier(scanner, "Voulez vous supprimer votre seance actuelle ? [0] Non, [1] Oui", 0, 1);
+                String message = (nouvelleSeance == null) ? "Voulez vous supprimer votre seule seance ? [0] Non, [1] Oui " : "Voulez vous supprimer votre seance actuelle ? [0] Non, [1] Oui ";
+                choix = lireEntier(scanner, message, 0, 1);
                 if (choix == 1){
                     es.supprimerSeance(lesSeances.get(0).getId());
                     if (lesSeances.get(0) != null){
